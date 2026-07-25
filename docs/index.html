@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -121,9 +121,9 @@ div.csl-indent {
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
 <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/danielvartan/robyn-demo/"> <i class="bi bi-github" role="img" aria-label="GitHub">
-</i>
+</i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -134,7 +134,7 @@ div.csl-indent {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
-
+   
   <ul>
 <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li>
@@ -229,17 +229,17 @@ div.csl-indent {
 
 <div class="quarto-title-meta">
 
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">July 24, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header><!-- badges: start --><p><a href="https://www.repostatus.org/#inactive"><img src="https://www.repostatus.org/badges/latest/inactive.svg" class="img-fluid" alt="Project Status: Inactive – The project has reached a stable, usable state but is no longer being actively developed; support/maintenance will be provided as time allows."></a> <a href="http://creativecommons.org/publicdomain/zero/1.0/"><img src="https://img.shields.io/badge/license-CC0_1.0-lightgrey.svg" class="img-fluid" alt="License: CC0-1.0"></a> <!-- badges: end --></p>
@@ -251,7 +251,7 @@ div.csl-indent {
 <p>The data used in this pipeline come from the following sources:</p>
 <ul>
 <li>
-<a href="https://github.com/facebookexperimental">Meta Experimental</a>:
+<a href="https://github.com/facebookexperimental">Meta Experimental</a>
 <ul>
 <li>Simulated data for marketing mix modeling, including media spend, media exposure, and sales data.</li>
 </ul>
@@ -314,10 +314,10 @@ div.csl-indent {
 </section><section id="step-1-load-data" class="level2"><h2 class="anchored" data-anchor-id="step-1-load-data">Step 1: Load Data</h2>
 <p>Check simulated dataset or load your own dataset.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"dt_simulated_weekly"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"dt_simulated_weekly"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dt_simulated_weekly</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dt_simulated_weekly</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Rows: 208</span></span>
 <span><span class="co">#&gt; Columns: 12</span></span>
 <span><span class="co">#&gt; $ DATE               &lt;date&gt; 2015-11-23, 2015-11-30, 2015-12-07, 2015-12-14,…</span></span>
@@ -335,10 +335,10 @@ div.csl-indent {
 </div>
 <p>Check holidays from Prophet.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"dt_prophet_holidays"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="st">"dt_prophet_holidays"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dt_prophet_holidays</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dt_prophet_holidays</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Rows: 87,651</span></span>
 <span><span class="co">#&gt; Columns: 4</span></span>
 <span><span class="co">#&gt; $ ds      &lt;chr&gt; "1995-01-01", "1995-01-06", "1995-02-28", "1995-03-14", "19…</span></span>
@@ -348,10 +348,10 @@ div.csl-indent {
 </div>
 <p>Directory where you want to export results to (will create new folders).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">robyn_directory</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"output"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">robyn_directory</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"output"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://fs.r-lib.org/reference/file_access.html">dir_exists</a></span><span class="op">(</span><span class="va">robyn_directory</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://fs.r-lib.org/reference/file_access.html">dir_exists</a></span><span class="op">(</span><span class="va">robyn_directory</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://fs.r-lib.org/reference/create.html">dir_create</a></span><span class="op">(</span><span class="va">robyn_directory</span>, recurse <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
 <span>  <span class="va">robyn_directory</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://fs.r-lib.org/reference/delete.html">dir_delete</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -363,7 +363,7 @@ div.csl-indent {
 <section id="a-1-first-specify-input-variables" class="level3"><h3 class="anchored" data-anchor-id="a-1-first-specify-input-variables">2a-1: First, Specify Input Variables</h3>
 <p>For documentation of all arguments run <a href="https://rdrr.io/cran/Robyn/man/robyn_inputs.html"><code>?robyn_inputs</code></a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">InputCollect</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_inputs.html">robyn_inputs</a></span><span class="op">(</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">InputCollect</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_inputs.html">robyn_inputs</a></span><span class="op">(</span></span>
 <span>  dt_input <span class="op">=</span> <span class="va">dt_simulated_weekly</span>,</span>
 <span>  dt_holidays <span class="op">=</span> <span class="va">dt_prophet_holidays</span>,</span>
 <span>  <span class="co"># Date format must be "2020-01-01".</span></span>
@@ -402,7 +402,7 @@ div.csl-indent {
 <span><span class="co">#&gt; Input 'window_start' is adapted to the closest date contained in input data: 2016-01-04</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">InputCollect</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">InputCollect</span></span>
 <span><span class="co">#&gt; Total Observations: 208 (weeks)</span></span>
 <span><span class="co">#&gt; Input Table Columns (12):</span></span>
 <span><span class="co">#&gt;   Date: DATE</span></span>
@@ -425,7 +425,7 @@ div.csl-indent {
 </section><section id="a-2-second-define-and-add-hyperparameters" class="level3"><h3 class="anchored" data-anchor-id="a-2-second-define-and-add-hyperparameters">2a-2: Second, Define and Add Hyperparameters</h3>
 <p>Hyperparameter names are based on <code>paid_media_vars</code>. See right hyperparameter names:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/hyper_names.html">hyper_names</a></span><span class="op">(</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/hyper_names.html">hyper_names</a></span><span class="op">(</span></span>
 <span>  adstock <span class="op">=</span> <span class="va">InputCollect</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"adstock"</span><span class="op">)</span>,</span>
 <span>  all_media <span class="op">=</span> <span class="va">InputCollect</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"all_media"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -449,20 +449,48 @@ div.csl-indent {
 <li>Beta coefficient penalty factor (_penalty) (no need to specify manually).</li>
 </ul>
 <section id="create-plots-for-adstock-saturation-hyperparameters-and-their-influence-in-curve-transformation" class="level5"><h5 class="anchored" data-anchor-id="create-plots-for-adstock-saturation-hyperparameters-and-their-influence-in-curve-transformation">1. Create plots for adstock &amp; saturation hyperparameters and their influence in curve transformation</h5>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Click on the plot to enlarge it.</p>
+</div>
+</div>
+</div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/adstocks.html">plot_adstock</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/adstocks.html">plot_adstock</a></span><span class="op">(</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="index_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="index_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/saturation_hill.html">plot_saturation</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/adstocks.html">plot_adstock</a></span><span class="op">(</span><span class="op">)</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="index_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="index_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/saturation_hill.html">plot_saturation</a></span><span class="op">(</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="index_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/saturation_hill.html">plot_saturation</a></span><span class="op">(</span><span class="op">)</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-20-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="index_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -576,20 +604,65 @@ div.csl-indent {
 </div>
 <p>Currently only supports <code>curve_type = "saturation_reach"</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>curve_out <span class="ot">&lt;-</span> <span class="fu">robyn_calibrate</span>(</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">df_curve =</span> df_curve_reach_freq,</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">curve_type =</span> <span class="st">"saturation_reach"</span>,</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">force_shape =</span> <span class="st">"s"</span></span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>)</span>
-</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">curve_out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_calibrate.html">robyn_calibrate</a></span><span class="op">(</span></span>
+<span>  df_curve <span class="op">=</span> <span class="va">df_curve_reach_freq</span>,</span>
+<span>  curve_type <span class="op">=</span> <span class="st">"saturation_reach"</span>,</span>
+<span>  force_shape <span class="op">=</span> <span class="st">"s"</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">curve_out</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"curve_collect"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">curve_plot</span> <span class="op">&lt;-</span> <span class="va">curve_out</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"curve_collect"</span>, <span class="st">"plot"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Click on the plot to enlarge it.</p>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">curve_plot</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-31-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="index_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">curve_plot</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-32-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="index_files/figure-html/unnamed-chunk-32-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">curve_plot</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-33-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="index_files/figure-html/unnamed-chunk-33-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">curve_plot</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-34-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="index_files/figure-html/unnamed-chunk-34-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
 </div>
 <section id="reach-frequency-calibration-reasoning" class="level4"><h4 class="anchored" data-anchor-id="reach-frequency-calibration-reasoning">Reach &amp; Frequency Calibration Reasoning</h4>
 <p>When calibrating response saturation with reach and frequency, it’s recommended to use <code>"reach 1+"</code> for gamma lower bound and higher frequency bucket, e.g.&nbsp;<code>"reach 10+"</code> in the dummy dataset, for gamma upper bound calibration. Assuming an extreme situation when every user sees one impression and purchases immediately, In such case, response curve equals to the reach 1+ curve. Gamma controls the inflexion point of a Hill curve and a lower gamma means earlier and faster saturation at a lower spend level. We believe that the cumulative reach 1+ curve represents the earliest inflexion, thus we believe it’s a reasonable lower boundary for gamma for a selected channel. As frequency increases, the inflexion point also delays and approaches the hidden true response curve. In the dummy dataset, we’ve simulated reach 10+ to represent upper bound for gamma. Use domain expertise to further narrow down or widen the bounds. For alpha, we recommend to keep the value flexible as in default.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">facebook_I_gammas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
 <span>  <span class="va">curve_out</span><span class="op">[[</span><span class="st">"curve_collect"</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="st">"reach 1+"</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="st">"hill"</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="st">"gamma_best"</span><span class="op">]</span><span class="op">]</span>,</span>
@@ -597,14 +670,14 @@ div.csl-indent {
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">hyperparameters</span><span class="op">$</span><span class="va">facebook_I_gammas</span> <span class="op">&lt;-</span> <span class="va">facebook_I_gammas</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section><section id="a-4-third-add-hyperparameters-into-robyn_inputs" class="level3"><h3 class="anchored" data-anchor-id="a-4-third-add-hyperparameters-into-robyn_inputs">2a-4: Third, Add Hyperparameters Into <code>robyn_inputs()</code>
 </h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">InputCollect</span> <span class="op">&lt;-</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">InputCollect</span> <span class="op">&lt;-</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_inputs.html">robyn_inputs</a></span><span class="op">(</span></span>
 <span>    InputCollect <span class="op">=</span> <span class="va">InputCollect</span>,</span>
 <span>    hyperparameters <span class="op">=</span> <span class="va">hyperparameters</span></span>
@@ -613,7 +686,7 @@ div.csl-indent {
 </section><section id="a-5-optional-effect-size-calibration" class="level3"><h3 class="anchored" data-anchor-id="a-5-optional-effect-size-calibration">2a-5: (Optional) Effect Size Calibration</h3>
 <section id="effect-size-calibration" class="level4"><h4 class="anchored" data-anchor-id="effect-size-calibration">Effect size calibration</h4>
 <ol type="1">
-<li>Calibration channels need to be paid_media_vars or organic_vars names.</li>
+<li>Calibration channels need to be <code>paid_media_vars</code> or <code>organic_vars</code> names.</li>
 <li>We strongly recommend to use Weibull PDF adstock for more degree of freedom when calibrating Robyn.</li>
 <li>We strongly recommend to use experimental and causal results that are considered ground truth to calibrate MMM. Usual experiment types are identity-based (e.g.&nbsp;Facebook conversion lift) or geo-based (e.g.&nbsp;Facebook GeoLift). Due to the nature of treatment and control groups in an experiment, the result is considered immediate effect. It’s rather impossible to hold off historical carryover effect in an experiment. Therefore, only calibrates the immediate and the future carryover effect. When calibrating with causal experiments, use <code>calibration_scope = "immediate"</code>.</li>
 <li>It’s controversial to use attribution/MTA contribution to calibrate MMM. Attribution is considered biased towards lower-funnel channels and strongly impacted by signal quality. When calibrating with MTA, use <code>calibration_scope = "immediate"</code>.</li>
@@ -623,7 +696,7 @@ div.csl-indent {
 <li>If an experiment contains more than one media variable, input <code>"channel_A + channel_B"</code> to indicate combination of channels, case sensitive.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">calibration_input</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
 <span>  <span class="co"># Channel name should be in `paid_media_vars` and/or `organic_vars`.</span></span>
@@ -650,7 +723,7 @@ div.csl-indent {
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollect</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_inputs.html">robyn_inputs</a></span><span class="op">(</span></span>
 <span>  InputCollect <span class="op">=</span> <span class="va">InputCollect</span>,</span>
@@ -660,7 +733,7 @@ div.csl-indent {
 </section></section></section><section id="step-2b-for-known-model-specification-setup-in-one-single-step" class="level2"><h2 class="anchored" data-anchor-id="step-2b-for-known-model-specification-setup-in-one-single-step">Step 2b: For Known Model Specification, Setup In One Single Step</h2>
 <p>Specify hyperparameters as in 2a-2 and optionally calibration as in 2a-4 and provide them directly in <code><a href="https://rdrr.io/pkg/Robyn/man/robyn_inputs.html">robyn_inputs()</a></code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollect</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_inputs.html">robyn_inputs</a></span><span class="op">(</span></span>
 <span>  dt_input <span class="op">=</span> <span class="va">dt_simulated_weekly</span>,</span>
@@ -690,18 +763,18 @@ div.csl-indent {
 </div>
 <p>Check spend exposure fit and consider channel split if applicable</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollect</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"ExposureCollect"</span>, <span class="st">"plot_spend_exposure"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Manually save and import <code>InputCollect</code> as JSON file.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollect</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_write.html">robyn_write</a></span><span class="op">(</span>dir <span class="op">=</span> <span class="va">robyn_directory</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollect</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_inputs.html">robyn_inputs</a></span><span class="op">(</span></span>
 <span>  dt_input <span class="op">=</span> <span class="va">dt_simulated_weekly</span>,</span>
@@ -723,80 +796,75 @@ div.csl-indent {
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>OutputModels <span class="ot">&lt;-</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  InputCollect <span class="sc">|&gt;</span></span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">robyn_run</span>(</span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># NULL defaults to `(max available - 1)`.</span></span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">cores =</span> cores,</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2000 recommended for the dummy dataset with no calibration.</span></span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">iterations =</span> iterations,</span>
-<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 5 recommended for the dummy dataset.</span></span>
-<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">trials =</span> trials,</span>
-<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3-way-split time series for NRMSE validation.</span></span>
-<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">ts_validation =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Experimental feature to add more flexibility.</span></span>
-<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">add_penalty_factor =</span> <span class="cn">FALSE</span></span>
-<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning in hyper_collector(InputCollect, hyper_in =</span></span>
-<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; InputCollect$hyperparameters, : Provided train_size but ts_validation =</span></span>
-<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; FALSE. Time series validation inactive.</span></span>
-</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OutputModels</span> <span class="op">&lt;-</span></span>
+<span>  <span class="va">InputCollect</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_run.html">robyn_run</a></span><span class="op">(</span></span>
+<span>    <span class="co"># NULL defaults to `(max available - 1)`.</span></span>
+<span>    cores <span class="op">=</span> <span class="va">cores</span>,</span>
+<span>    <span class="co"># 2000 recommended for the dummy dataset with no calibration.</span></span>
+<span>    iterations <span class="op">=</span> <span class="va">iterations</span>,</span>
+<span>    <span class="co"># 5 recommended for the dummy dataset.</span></span>
+<span>    trials <span class="op">=</span> <span class="va">trials</span>,</span>
+<span>    <span class="co"># 3-way-split time series for NRMSE validation.</span></span>
+<span>    ts_validation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>    <span class="co"># Experimental feature to add more flexibility.</span></span>
+<span>    add_penalty_factor <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Check MOO (multi-objective optimization) convergence plots. Read more about convergence rules with <a href="https://rdrr.io/cran/Robyn/man/robyn_converge.html"><code>?robyn_converge</code></a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OutputModels</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"convergence"</span>, <span class="st">"moo_distrb_plot"</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OutputModels</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"convergence"</span>, <span class="st">"moo_distrb_plot"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Picking joint bandwidth of 0.0116</span></span>
 <span><span class="co">#&gt; Picking joint bandwidth of 0.00327</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-40-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="index_files/figure-html/unnamed-chunk-40-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-43-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="index_files/figure-html/unnamed-chunk-43-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OutputModels</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"convergence"</span>, <span class="st">"moo_cloud_plot"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OutputModels</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"convergence"</span>, <span class="st">"moo_cloud_plot"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-41-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="index_files/figure-html/unnamed-chunk-41-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-44-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="index_files/figure-html/unnamed-chunk-44-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Check time-series validation plot (when <code>ts_validation == TRUE</code>). Read more and replicate results with <a href="https://rdrr.io/cran/Robyn/man/robyn_run.html"><code>?robyn_run</code></a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="va">OutputModels</span><span class="op">$</span><span class="va">ts_validation</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="va">OutputModels</span><span class="op">$</span><span class="va">ts_validation</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">OutputModels</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"ts_validation_plot"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Calculate Pareto fronts, cluster and export results and plots. See <a href="https://rdrr.io/cran/Robyn/man/robyn_outputs.html"><code>?robyn_outputs</code></a> to learn more.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>OutputCollect <span class="ot">&lt;-</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  InputCollect <span class="sc">|&gt;</span></span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">robyn_outputs</span>(</span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>    OutputModels,</span>
-<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Automatically pick how many pareto-fronts to fill `min_candidates` (100).</span></span>
-<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">pareto_fronts =</span> <span class="st">"auto"</span>,</span>
-<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Top pareto models for clustering. Default to `100`.</span></span>
-<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># min_candidates = 100,</span></span>
-<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Range: `c(0.01, 0.1)`. Default at `0.1`.</span></span>
-<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># calibration_constraint = 0.1,</span></span>
-<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># "pareto", "all", or NULL (for none).</span></span>
-<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">csv_out =</span> <span class="st">"pareto"</span>,</span>
-<span id="cb50-13"><a href="#cb50-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set to `TRUE` to cluster similar models by ROAS. See `?robyn_clusters`.</span></span>
-<span id="cb50-14"><a href="#cb50-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">clusters =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb50-15"><a href="#cb50-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># This will create files locally.</span></span>
-<span id="cb50-16"><a href="#cb50-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">export =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb50-17"><a href="#cb50-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Path for plots exports and files creation.</span></span>
-<span id="cb50-18"><a href="#cb50-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot_folder =</span> robyn_directory,</span>
-<span id="cb50-19"><a href="#cb50-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Set to `FALSE` to deactivate plotting and saving model one-pagers.</span></span>
-<span id="cb50-20"><a href="#cb50-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot_pareto =</span> <span class="cn">TRUE</span></span>
-<span id="cb50-21"><a href="#cb50-21" aria-hidden="true" tabindex="-1"></a>  )</span>
-</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OutputCollect</span> <span class="op">&lt;-</span></span>
+<span>  <span class="va">InputCollect</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_outputs.html">robyn_outputs</a></span><span class="op">(</span></span>
+<span>    <span class="va">OutputModels</span>,</span>
+<span>    <span class="co"># Automatically pick how many pareto-fronts to fill `min_candidates` (100).</span></span>
+<span>    pareto_fronts <span class="op">=</span> <span class="st">"auto"</span>,</span>
+<span>    <span class="co"># Top pareto models for clustering. Default to `100`.</span></span>
+<span>    <span class="co"># min_candidates = 100,</span></span>
+<span>    <span class="co"># Range: `c(0.01, 0.1)`. Default at `0.1`.</span></span>
+<span>    <span class="co"># calibration_constraint = 0.1,</span></span>
+<span>    <span class="co"># "pareto", "all", or NULL (for none).</span></span>
+<span>    csv_out <span class="op">=</span> <span class="st">"pareto"</span>,</span>
+<span>    <span class="co"># Set to `TRUE` to cluster similar models by ROAS. See `?robyn_clusters`.</span></span>
+<span>    clusters <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>    <span class="co"># This will create files locally.</span></span>
+<span>    export <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>    <span class="co"># Path for plots exports and files creation.</span></span>
+<span>    plot_folder <span class="op">=</span> <span class="va">robyn_directory</span>,</span>
+<span>    <span class="co"># Set to `FALSE` to deactivate plotting and saving model one-pagers.</span></span>
+<span>    plot_pareto <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OutputCollect</span></span>
-<span><span class="co">#&gt; Plot Folder: /home/danielvartan/Git/robyn-demo/output/Robyn_202607242157_init/</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">OutputCollect</span></span>
+<span><span class="co">#&gt; Plot Folder: /home/danielvartan/Git/robyn-demo/output/Robyn_202607242320_init/</span></span>
 <span><span class="co">#&gt; Calibration Constraint: 0.1</span></span>
 <span><span class="co">#&gt; Hyper-parameters fixed: FALSE</span></span>
 <span><span class="co">#&gt; Pareto-front (3) All solutions (128): 1_1919_1, 2_1986_1, 2_1996_1, 3_1470_1, 3_1547_1, 3_1600_1, 3_1620_1, 3_1660_1, 3_1665_1, 3_1686_1, 3_1716_1, 3_1828_1, 3_1836_1, 3_1844_1, 3_1852_1, 3_1894_1, 3_1900_1, 3_1907_1, 3_1932_1, 3_1934_1, 3_1956_1, 3_1960_1, 3_1978_1, 3_1983_1, 3_1990_1, 3_1998_1, 4_1613_1, 4_1643_1, 4_1784_1, 4_1793_1, 4_1798_1, 4_1828_1, 4_1858_1, 4_1976_1, 1_1901_1, 1_1953_1, 1_1973_1, 1_1981_1, 2_1916_1, 2_1983_1, 3_1460_1, 3_1461_1, 3_1480_1, 3_1487_1, 3_1500_1, 3_1540_1, 3_1590_1, 3_1650_1, 3_1703_1, 3_1776_1, 3_1780_1, 3_1788_1, 3_1806_1, 3_1811_1, 3_1830_1, 3_1841_1, 3_1859_1, 3_1870_1, 3_1898_1, 3_1902_1, 3_1904_1, 3_1930_1, 3_1942_1, 3_1964_1, 3_1968_1, 3_1993_1, 3_1994_1, 4_1493_1, 4_1523_1, 4_1673_1, 4_1727_1, 4_1754_1, 4_1796_1, 4_1823_1, 4_1853_1, 4_1856_1, 4_1857_1, 4_1860_1, 4_1933_1, 4_1970_1, 4_1978_1, 5_1895_1, 5_1969_1, 1_1565_1, 1_1595_1, 1_1801_1, 1_1833_1, 1_1890_1, 1_1893_1, 1_1979_1, 2_1904_1, 2_1966_1, 2_1994_1, 3_1397_1, 3_1457_1, 3_1490_1, 3_1510_1, 3_1629_1, 3_1640_1, 3_1645_1, 3_1664_1, 3_1750_1, 3_1889_1, 3_1892_1, 3_1918_1, 3_1963_1, 3_1972_1, 4_1459_1, 4_1463_1, 4_1699_1, 4_1715_1, 4_1763_1, 4_1769_1, 4_1805_1, 4_1814_1, 4_1826_1, 4_1843_1, 4_1849_1, 4_1903_1, 4_1904_1, 4_1906_1, 4_1909_1, 4_1916_1, 4_1953_1, 4_1993_1, 5_1702_1, 5_1779_1, 5_1927_1</span></span>
@@ -815,10 +883,10 @@ div.csl-indent {
 </ul></section><section id="step-4-select-and-save-the-any-model" class="level2"><h2 class="anchored" data-anchor-id="step-4-select-and-save-the-any-model">Step 4: Select and Save the Any Model</h2>
 <p>Pick one of the models from OutputCollect to proceed.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">solutions</span> <span class="op">&lt;-</span> <span class="va">OutputCollect</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"allSolutions"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">solutions</span> <span class="op">&lt;-</span> <span class="va">OutputCollect</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"allSolutions"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">solutions</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">solutions</span></span>
 <span><span class="co">#&gt;   [1] "1_1919_1" "2_1986_1" "2_1996_1" "3_1470_1" "3_1547_1" "3_1600_1"</span></span>
 <span><span class="co">#&gt;   [7] "3_1620_1" "3_1660_1" "3_1665_1" "3_1686_1" "3_1716_1" "3_1828_1"</span></span>
 <span><span class="co">#&gt;  [13] "3_1836_1" "3_1844_1" "3_1852_1" "3_1894_1" "3_1900_1" "3_1907_1"</span></span>
@@ -843,20 +911,20 @@ div.csl-indent {
 <span><span class="co">#&gt; [127] "5_1779_1" "5_1927_1"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">select_model</span> <span class="op">&lt;-</span> <span class="va">solutions</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">select_model</span> <span class="op">&lt;-</span> <span class="va">solutions</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ExportedModel</span> <span class="op">&lt;-</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ExportedModel</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">InputCollect</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_write.html">robyn_write</a></span><span class="op">(</span></span>
 <span>    OutputCollect <span class="op">=</span> <span class="va">OutputCollect</span>,</span>
 <span>    select_model <span class="op">=</span> <span class="va">select_model</span>,</span>
 <span>    export <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; &gt;&gt; Exported 4_1906_1 as /home/danielvartan/Git/robyn-demo/output/Robyn_202607242157_init/RobynModel-4_1906_1.json</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; &gt;&gt; Exported 4_1906_1 as /home/danielvartan/Git/robyn-demo/output/Robyn_202607242320_init/RobynModel-4_1906_1.json</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ExportedModel</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ExportedModel</span></span>
 <span><span class="co">#&gt; Exported directory: </span></span>
 <span><span class="co">#&gt; Exported model: 4_1906_1</span></span>
 <span><span class="co">#&gt; Window: 2016-01-04 to 2018-12-31 (157 weeks)</span></span>
@@ -906,7 +974,7 @@ div.csl-indent {
 </div>
 <p>To plot any model’s one-pager:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span> <span class="op">&lt;-</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">InputCollect</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_outputs.html">robyn_onepagers</a></span><span class="op">(</span></span>
 <span>    OutputCollect <span class="op">=</span> <span class="va">OutputCollect</span>,</span>
@@ -915,74 +983,84 @@ div.csl-indent {
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>To check each of the one-pager’s plots:</p>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Click on the plot to enlarge it.</p>
+</div>
+</div>
+</div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-50-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="index_files/figure-html/unnamed-chunk-50-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-53-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="index_files/figure-html/unnamed-chunk-53-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-51-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="index_files/figure-html/unnamed-chunk-51-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-54-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="index_files/figure-html/unnamed-chunk-54-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-52-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="index_files/figure-html/unnamed-chunk-52-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-55-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="index_files/figure-html/unnamed-chunk-55-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb61"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-53-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="index_files/figure-html/unnamed-chunk-53-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-56-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="index_files/figure-html/unnamed-chunk-56-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-54-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="index_files/figure-html/unnamed-chunk-54-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-57-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="index_files/figure-html/unnamed-chunk-57-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb63"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-55-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="index_files/figure-html/unnamed-chunk-55-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-58-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="index_files/figure-html/unnamed-chunk-58-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">4</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">4</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-56-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="index_files/figure-html/unnamed-chunk-56-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-59-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="index_files/figure-html/unnamed-chunk-59-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">4</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">myOnePager</span><span class="op">[[</span><span class="va">select_model</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">4</span><span class="op">]</span><span class="op">]</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-57-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="index_files/figure-html/unnamed-chunk-57-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-60-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="index_files/figure-html/unnamed-chunk-60-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -991,7 +1069,7 @@ div.csl-indent {
 <p>Budget allocation result requires further validation. Please use this recommendation with caution. Don’t interpret budget allocation result if selected model above doesn’t meet business expectation.</p>
 <p>Check media summary for selected model.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb66"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ExportedModel</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ExportedModel</span></span>
 <span><span class="co">#&gt; Exported directory: </span></span>
 <span><span class="co">#&gt; Exported model: 4_1906_1</span></span>
 <span><span class="co">#&gt; Window: 2016-01-04 to 2018-12-31 (157 weeks)</span></span>
@@ -1042,13 +1120,13 @@ div.csl-indent {
 <p>Run <a href="https://rdrr.io/cran/Robyn/man/robyn_allocator.html"><code>?robyn_allocator</code></a> to check parameter definition.</p>
 <p>The order of constraints should follow:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">InputCollect</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"paid_media_selected"</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">InputCollect</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"paid_media_selected"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "tv_S"            "ooh_S"           "print_S"         "facebook_I"     </span></span>
 <span><span class="co">#&gt; [5] "search_clicks_P"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="scenario-max_response-whats-the-maximum-return-given-certain-spend" class="level3"><h3 class="anchored" data-anchor-id="scenario-max_response-whats-the-maximum-return-given-certain-spend">Scenario <code>max_response</code>: What’s the Maximum Return Given Certain Spend?</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">allocator_plots</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">AllocatorCollect</span><span class="op">)</span> <span class="op">{</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">allocator_plots</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">AllocatorCollect</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="va">AllocatorCollect</span><span class="op">$</span><span class="va">plots</span><span class="op">$</span><span class="va">plots</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
@@ -1056,7 +1134,7 @@ div.csl-indent {
 </div>
 <section id="example-1-max_response-default-setting-maximize-response-for-latest-month" class="level4"><h4 class="anchored" data-anchor-id="example-1-max_response-default-setting-maximize-response-for-latest-month">Example 1: <code>max_response</code> Default Setting: Maximize Response for Latest Month</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_allocator.html">robyn_allocator</a></span><span class="op">(</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_allocator.html">robyn_allocator</a></span><span class="op">(</span></span>
 <span>  InputCollect <span class="op">=</span> <span class="va">InputCollect</span>,</span>
 <span>  OutputCollect <span class="op">=</span> <span class="va">OutputCollect</span>,</span>
 <span>  select_model <span class="op">=</span> <span class="va">select_model</span>,</span>
@@ -1071,10 +1149,10 @@ div.csl-indent {
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; &gt;&gt;&gt; Running budget allocator for model ID 4_1906_1 ...</span></span>
 <span><span class="co">#&gt; Date Window: 2016-01-04:2018-12-31 (157 weeks)</span></span>
-<span><span class="co">#&gt; Exporting to: /home/danielvartan/Git/robyn-demo/output/Robyn_202607242157_init/4_1906_1_reallocated_best_roas.png</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; Exporting to: /home/danielvartan/Git/robyn-demo/output/Robyn_202607242320_init/4_1906_1_reallocated_best_roas.png</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect1</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect1</span></span>
 <span><span class="co">#&gt; Model ID: 4_1906_1</span></span>
 <span><span class="co">#&gt; Scenario: max_response</span></span>
 <span><span class="co">#&gt; Use case: all_historical_vec + historical_budget</span></span>
@@ -1117,30 +1195,40 @@ div.csl-indent {
 <span><span class="co">#&gt;   Initial response share: 40% -&gt; Optimized bounded: 40%</span></span>
 <span><span class="co">#&gt;   Initial abs. mean spend: 16.51K -&gt; Optimized: 19.81K [Delta = 20%]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Click on the plot to enlarge it.</p>
+</div>
+</div>
+</div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect1</span> <span class="op">|&gt;</span> <span class="fu">allocator_plots</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect1</span> <span class="op">|&gt;</span> <span class="fu">allocator_plots</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-62-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="index_files/figure-html/unnamed-chunk-62-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-65-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="index_files/figure-html/unnamed-chunk-65-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-62-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="index_files/figure-html/unnamed-chunk-62-2.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-65-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="index_files/figure-html/unnamed-chunk-65-2.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-62-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="index_files/figure-html/unnamed-chunk-62-3.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-65-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img src="index_files/figure-html/unnamed-chunk-65-3.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </section><section id="example-2-maximize-response-for-latest-10-periods-with-given-spend" class="level4"><h4 class="anchored" data-anchor-id="example-2-maximize-response-for-latest-10-periods-with-given-spend">Example 2: Maximize Response for Latest 10 Periods with Given Spend</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_allocator.html">robyn_allocator</a></span><span class="op">(</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_allocator.html">robyn_allocator</a></span><span class="op">(</span></span>
 <span>  InputCollect <span class="op">=</span> <span class="va">InputCollect</span>,</span>
 <span>  OutputCollect <span class="op">=</span> <span class="va">OutputCollect</span>,</span>
 <span>  select_model <span class="op">=</span> <span class="va">select_model</span>,</span>
@@ -1157,10 +1245,10 @@ div.csl-indent {
 <span><span class="co">#&gt; &gt;&gt;&gt; Running budget allocator for model ID 4_1906_1 ...</span></span>
 <span><span class="co">#&gt; Date Window: 2018-10-29:2018-12-31 (10 weeks)</span></span>
 <span><span class="co">#&gt; NOTE: Given the upper/lower constrains, the total budget can't be fully allocated (^)</span></span>
-<span><span class="co">#&gt; Exporting to: /home/danielvartan/Git/robyn-demo/output/Robyn_202607242157_init/4_1906_1_reallocated_best_roas.png</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; Exporting to: /home/danielvartan/Git/robyn-demo/output/Robyn_202607242320_init/4_1906_1_reallocated_best_roas.png</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb73"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect2</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect2</span></span>
 <span><span class="co">#&gt; Model ID: 4_1906_1</span></span>
 <span><span class="co">#&gt; Scenario: max_response</span></span>
 <span><span class="co">#&gt; Use case: total_metric_selected_range + defined_budget</span></span>
@@ -1203,23 +1291,33 @@ div.csl-indent {
 <span><span class="co">#&gt;   Initial response share: 51.8% -&gt; Optimized bounded: 54.5%</span></span>
 <span><span class="co">#&gt;   Initial abs. mean spend: 34.56K -&gt; Optimized: 51.84K [Delta = 50%]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Click on the plot to enlarge it.</p>
+</div>
+</div>
+</div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect2</span> <span class="op">|&gt;</span> <span class="fu">allocator_plots</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect2</span> <span class="op">|&gt;</span> <span class="fu">allocator_plots</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-65-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="index_files/figure-html/unnamed-chunk-65-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-68-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img src="index_files/figure-html/unnamed-chunk-68-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-65-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="index_files/figure-html/unnamed-chunk-65-2.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-68-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img src="index_files/figure-html/unnamed-chunk-68-2.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-65-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="index_files/figure-html/unnamed-chunk-65-3.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-68-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24"><img src="index_files/figure-html/unnamed-chunk-68-3.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1239,7 +1337,7 @@ div.csl-indent {
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_allocator.html">robyn_allocator</a></span><span class="op">(</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_allocator.html">robyn_allocator</a></span><span class="op">(</span></span>
 <span>  InputCollect <span class="op">=</span> <span class="va">InputCollect</span>,</span>
 <span>  OutputCollect <span class="op">=</span> <span class="va">OutputCollect</span>,</span>
 <span>  select_model <span class="op">=</span> <span class="va">select_model</span>,</span>
@@ -1253,10 +1351,10 @@ div.csl-indent {
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; &gt;&gt;&gt; Running budget allocator for model ID 4_1906_1 ...</span></span>
 <span><span class="co">#&gt; Date Window: 2016-01-04:2018-12-31 (157 weeks)</span></span>
-<span><span class="co">#&gt; Exporting to: /home/danielvartan/Git/robyn-demo/output/Robyn_202607242157_init/4_1906_1_reallocated_target_roas.png</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; Exporting to: /home/danielvartan/Git/robyn-demo/output/Robyn_202607242320_init/4_1906_1_reallocated_target_roas.png</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect3</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect3</span></span>
 <span><span class="co">#&gt; Model ID: 4_1906_1</span></span>
 <span><span class="co">#&gt; Scenario: target_efficiency</span></span>
 <span><span class="co">#&gt; Use case: all_historical_vec + historical_budget</span></span>
@@ -1299,30 +1397,40 @@ div.csl-indent {
 <span><span class="co">#&gt;   Initial response share: 40% -&gt; Optimized bounded: 51.4%</span></span>
 <span><span class="co">#&gt;   Initial abs. mean spend: 16.51K -&gt; Optimized: 113.1K [Delta = 590%]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Click on the plot to enlarge it.</p>
+</div>
+</div>
+</div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect3</span> <span class="op">|&gt;</span> <span class="fu">allocator_plots</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect3</span> <span class="op">|&gt;</span> <span class="fu">allocator_plots</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-68-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img src="index_files/figure-html/unnamed-chunk-68-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-71-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img src="index_files/figure-html/unnamed-chunk-71-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-68-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img src="index_files/figure-html/unnamed-chunk-68-2.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-71-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26"><img src="index_files/figure-html/unnamed-chunk-71-2.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-68-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img src="index_files/figure-html/unnamed-chunk-68-3.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-71-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-27"><img src="index_files/figure-html/unnamed-chunk-71-3.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </section><section id="example-4-customize-target_value-for-roas-or-cpa-using-json_file" class="level4"><h4 class="anchored" data-anchor-id="example-4-customize-target_value-for-roas-or-cpa-using-json_file">Example 4: Customize <code>target_value</code> for ROAS or CPA (Using <code>json_file</code>)</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">session_dir</span> <span class="op">&lt;-</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">session_dir</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">robyn_directory</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://fs.r-lib.org/reference/dir_ls.html">dir_ls</a></span><span class="op">(</span></span>
 <span>    type <span class="op">=</span> <span class="st">"directory"</span>,</span>
@@ -1330,38 +1438,37 @@ div.csl-indent {
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb79"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">session_timestamp</span> <span class="op">&lt;-</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">session_timestamp</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">session_dir</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/basename.html">basename</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_remove.html">str_remove_all</a></span><span class="op">(</span><span class="st">"^Robyn_|_init$"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">json_file</span> <span class="op">&lt;-</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">json_file</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">session_dir</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"RobynModel-"</span>, <span class="va">select_model</span>, <span class="st">".json"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">allocator_dir</span> <span class="op">&lt;-</span> <span class="va">session_dir</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"AllocatorCollect4"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">allocator_dir</span> <span class="op">&lt;-</span> <span class="va">session_dir</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"AllocatorCollect4"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://fs.r-lib.org/reference/file_access.html">dir_exists</a></span><span class="op">(</span><span class="va">allocator_dir</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb83"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://fs.r-lib.org/reference/file_access.html">dir_exists</a></span><span class="op">(</span><span class="va">allocator_dir</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://fs.r-lib.org/reference/create.html">dir_create</a></span><span class="op">(</span><span class="va">allocator_dir</span>, recurse <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>AllocatorCollect4 <span class="ot">&lt;-</span> <span class="fu">robyn_allocator</span>(</span>
-<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Using json file from `robyn_write()` for allocation.</span></span>
-<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">json_file =</span> json_file,</span>
-<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">dt_input =</span> dt_simulated_weekly,</span>
-<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">dt_holidays =</span> dt_prophet_holidays,</span>
-<span id="cb83-6"><a href="#cb83-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># date_range = NULL,</span></span>
-<span id="cb83-7"><a href="#cb83-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">scenario =</span> <span class="st">"target_efficiency"</span>,</span>
-<span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Customize target ROAS or CPA value.</span></span>
-<span id="cb83-9"><a href="#cb83-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">target_value =</span> <span class="dv">2</span>,</span>
-<span id="cb83-10"><a href="#cb83-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot_folder =</span> session_dir,</span>
-<span id="cb83-11"><a href="#cb83-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot_folder_sub =</span> allocator_dir <span class="sc">|&gt;</span> <span class="fu">basename</span>()</span>
-<span id="cb83-12"><a href="#cb83-12" aria-hidden="true" tabindex="-1"></a>)</span>
-</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb84"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">AllocatorCollect4</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_allocator.html">robyn_allocator</a></span><span class="op">(</span></span>
+<span>  <span class="co"># Using json file from `robyn_write()` for allocation.</span></span>
+<span>  json_file <span class="op">=</span> <span class="va">json_file</span>,</span>
+<span>  dt_input <span class="op">=</span> <span class="va">dt_simulated_weekly</span>,</span>
+<span>  dt_holidays <span class="op">=</span> <span class="va">dt_prophet_holidays</span>,</span>
+<span>  <span class="co"># date_range = NULL,</span></span>
+<span>  scenario <span class="op">=</span> <span class="st">"target_efficiency"</span>,</span>
+<span>  <span class="co"># Customize target ROAS or CPA value.</span></span>
+<span>  target_value <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  plot_folder <span class="op">=</span> <span class="va">session_dir</span>,</span>
+<span>  plot_folder_sub <span class="op">=</span> <span class="va">allocator_dir</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/basename.html">basename</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>A CSV is exported into the folder for further usage. Check schema <a href="https://github.com/facebookexperimental/Robyn/blob/main/demo/schema.R">here</a>.</p>
 </section></section></section><section id="step-6-model-refresh-based-on-selected-model-and-saved-results" class="level2"><h2 class="anchored" data-anchor-id="step-6-model-refresh-based-on-selected-model-and-saved-results">Step 6: Model Refresh Based on Selected Model and Saved Results</h2>
@@ -1374,7 +1481,7 @@ div.csl-indent {
 </ol>
 <p>Provide JSON file with your <code>InputCollect</code> and <code>ExportedModel</code> specifications. It can be any model, initial or a refresh model.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb84"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb85"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">RobynRefresh</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_refresh.html">robyn_refresh</a></span><span class="op">(</span></span>
 <span>  json_file <span class="op">=</span> <span class="va">json_file</span>,</span>
@@ -1388,26 +1495,26 @@ div.csl-indent {
 </div>
 <p>Now refreshing a refreshed model, following the same approach.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb85"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb86"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">refresh_dir</span> <span class="op">&lt;-</span> <span class="va">session_dir</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"RobynRefresh"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb86"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb87"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://fs.r-lib.org/reference/file_access.html">dir_exists</a></span><span class="op">(</span><span class="va">refresh_dir</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://fs.r-lib.org/reference/create.html">dir_create</a></span><span class="op">(</span><span class="va">refresh_dir</span>, recurse <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb87"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">json_file_rf</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">session_dir</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"RobynModel-"</span>, <span class="va">select_model</span>, <span class="st">".json"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb89"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">RobynRefresh</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_refresh.html">robyn_refresh</a></span><span class="op">(</span></span>
 <span>  json_file <span class="op">=</span> <span class="va">json_file_rf</span>,</span>
@@ -1420,17 +1527,17 @@ div.csl-indent {
 </div>
 <p>Continue with refreshed new <code>InputCollect</code>, <code>OutputCollect</code>, <code>select_model</code> values.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb89"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb90"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollectX</span> <span class="op">&lt;-</span> <span class="va">RobynRefresh</span><span class="op">$</span><span class="va">listRefresh1</span><span class="op">$</span><span class="va">InputCollect</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb90"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb91"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">OutputCollectX</span> <span class="op">&lt;-</span> <span class="va">RobynRefresh</span><span class="op">$</span><span class="va">listRefresh1</span><span class="op">$</span><span class="va">OutputCollect</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb91"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb92"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">select_modelX</span> <span class="op">&lt;-</span> <span class="va">RobynRefresh</span><span class="op">$</span><span class="va">listRefresh1</span><span class="op">$</span><span class="va">OutputCollect</span><span class="op">$</span><span class="va">selectID</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1450,7 +1557,7 @@ div.csl-indent {
 <p>The <code><a href="https://rdrr.io/pkg/Robyn/man/robyn_response.html">robyn_response()</a></code> function can now output response for both spends and exposures (imps, GRP, newsletter sendings etc.) as well as plotting individual saturation curves. New argument names <code>"metric_name"</code> and <code>"metric_value"</code> instead of <code>"paid_media_var"</code> and <code>"spend"</code> are now used to accommodate this change. Also the returned output is a list now and contains also the plot.</p>
 <p>Recreate original saturation curve.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb92"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response</span> <span class="op">&lt;-</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb93"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">InputCollect</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_response.html">robyn_response</a></span><span class="op">(</span></span>
 <span>    OutputCollect <span class="op">=</span> <span class="va">OutputCollect</span>,</span>
@@ -1459,18 +1566,28 @@ div.csl-indent {
 <span>  <span class="op">)</span></span>
 <span><span class="co">#&gt; Automatically picked date_range = 'all'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Click on the plot to enlarge it.</p>
+</div>
+</div>
+</div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb93"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"plot"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb94"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"plot"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-82-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img src="index_files/figure-html/unnamed-chunk-82-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-85-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-28"><img src="index_files/figure-html/unnamed-chunk-85-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Or you can call a JSON file directly (a bit slower).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb94"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb95"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">Response</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_response.html">robyn_response</a></span><span class="op">(</span></span>
 <span>  json_file <span class="op">=</span> <span class="st">"your_json_path.json"</span>,</span>
@@ -1481,10 +1598,10 @@ div.csl-indent {
 </div>
 <p>Get the “next 100 dollar” marginal response on <code>Spend1</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb95"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Spend1</span> <span class="op">&lt;-</span> <span class="fl">80000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb96"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Spend1</span> <span class="op">&lt;-</span> <span class="fl">80000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb96"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response1</span> <span class="op">&lt;-</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb97"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response1</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">InputCollect</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_response.html">robyn_response</a></span><span class="op">(</span></span>
 <span>    OutputCollect <span class="op">=</span> <span class="va">OutputCollect</span>,</span>
@@ -1496,20 +1613,30 @@ div.csl-indent {
 <span>    date_range <span class="op">=</span> <span class="st">"last_10"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Click on the plot to enlarge it.</p>
+</div>
+</div>
+</div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb97"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response1</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"plot"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb98"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response1</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"plot"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-86-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24"><img src="index_files/figure-html/unnamed-chunk-86-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-89-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-29"><img src="index_files/figure-html/unnamed-chunk-89-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb98"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Spend2</span> <span class="op">&lt;-</span> <span class="va">Spend1</span> <span class="op">+</span> <span class="fl">2000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb99"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Spend2</span> <span class="op">&lt;-</span> <span class="va">Spend1</span> <span class="op">+</span> <span class="fl">2000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb99"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response2</span> <span class="op">&lt;-</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb100"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response2</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">InputCollect</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_response.html">robyn_response</a></span><span class="op">(</span></span>
 <span>    OutputCollect <span class="op">=</span> <span class="va">OutputCollect</span>,</span>
@@ -1519,18 +1646,28 @@ div.csl-indent {
 <span>    date_range <span class="op">=</span> <span class="st">"last_10"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Click on the plot to enlarge it.</p>
+</div>
+</div>
+</div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb100"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response2</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"plot"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb101"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response2</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/pluck.html">pluck</a></span><span class="op">(</span><span class="st">"plot"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-89-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img src="index_files/figure-html/unnamed-chunk-89-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="index_files/figure-html/unnamed-chunk-92-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-30"><img src="index_files/figure-html/unnamed-chunk-92-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <p>ROAS for the 100$ from <code>Spend1</code> level.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb101"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response2</span><span class="op">$</span><span class="va">sim_mean_response</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb102"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">Response2</span><span class="op">$</span><span class="va">sim_mean_response</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://magrittr.tidyverse.org/reference/aliases.html">subtract</a></span><span class="op">(</span><span class="va">Response1</span><span class="op">$</span><span class="va">sim_mean_response</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://magrittr.tidyverse.org/reference/aliases.html">divide_by</a></span><span class="op">(</span></span>
 <span>    <span class="va">Response2</span><span class="op">$</span><span class="va">sim_mean_spend</span> <span class="op">|&gt;</span></span>
@@ -1540,10 +1677,10 @@ div.csl-indent {
 </div>
 <p>Example of getting organic media exposure response curves.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb102"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sendings</span> <span class="op">&lt;-</span> <span class="fl">30000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb103"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sendings</span> <span class="op">&lt;-</span> <span class="fl">30000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb103"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">response_sending</span> <span class="op">&lt;-</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb104"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">response_sending</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">InputCollect</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_response.html">robyn_response</a></span><span class="op">(</span></span>
 <span>    OutputCollect <span class="op">=</span> <span class="va">OutputCollect</span>,</span>
@@ -1555,7 +1692,7 @@ div.csl-indent {
 </div>
 <p>Simulated cost per thousand sendings.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb104"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">response_sending</span><span class="op">$</span><span class="va">sim_mean_spend</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb105"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">response_sending</span><span class="op">$</span><span class="va">sim_mean_spend</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://magrittr.tidyverse.org/reference/aliases.html">divide_by</a></span><span class="op">(</span><span class="va">response_sending</span><span class="op">$</span><span class="va">sim_mean_response</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://magrittr.tidyverse.org/reference/aliases.html">multiply_by</a></span><span class="op">(</span><span class="fl">1000</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 506.8673248</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1566,19 +1703,19 @@ div.csl-indent {
 <section id="write" class="level3"><h3 class="anchored" data-anchor-id="write">Write</h3>
 <p>Manually create JSON file with inputs data only.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb105"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb106"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollect</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_write.html">robyn_write</a></span><span class="op">(</span>dir <span class="op">=</span> <span class="va">robyn_directory</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb106"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb107"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollect</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_write.html">robyn_write</a></span><span class="op">(</span><span class="va">OutputCollect</span>, <span class="va">select_model</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="read" class="level3"><h3 class="anchored" data-anchor-id="read">Read</h3>
 <p>Recreate <code>InputCollect</code> and <code>OutputCollect</code> objects. Pick any exported model (initial or refreshed).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb107"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb108"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">json_file</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">robyn_directory</span> <span class="op">|&gt;</span></span>
@@ -1589,19 +1726,19 @@ div.csl-indent {
 </div>
 <p>Optional: Manually read and check data stored in file.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb108"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb109"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">json_data</span> <span class="op">&lt;-</span> <span class="va">json_file</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_write.html">robyn_read</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb109"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb110"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">json_data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="recreate-objects" class="level3"><h3 class="anchored" data-anchor-id="recreate-objects">Recreate Objects</h3>
 <p>Re-create <code>InputCollect</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb110"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb111"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollect</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_inputs.html">robyn_inputs</a></span><span class="op">(</span></span>
 <span>  dt_input <span class="op">=</span> <span class="va">dt_simulated_weekly</span>,</span>
@@ -1611,7 +1748,7 @@ div.csl-indent {
 </div>
 <p>Re-create <code>OutputCollect</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb111"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb112"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">OutputCollect</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_run.html">robyn_run</a></span><span class="op">(</span></span>
 <span>  InputCollect <span class="op">=</span> <span class="va">InputCollectX</span>,</span>
@@ -1620,7 +1757,7 @@ div.csl-indent {
 </div>
 <p>Or re-create both by simply using <a href="https://rdrr.io/cran/Robyn/man/robyn_write.html"><code>robyn_recreate()</code></a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb112"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb113"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">RobynRecreated</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_write.html">robyn_recreate</a></span><span class="op">(</span></span>
 <span>  json_file <span class="op">=</span> <span class="va">json_file</span>,</span>
@@ -1630,18 +1767,18 @@ div.csl-indent {
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb113"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb114"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollect</span> <span class="op">&lt;-</span> <span class="va">RobynRecreated</span><span class="op">$</span><span class="va">InputCollect</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb114"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb115"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">OutputCollectX</span> <span class="op">&lt;-</span> <span class="va">RobynRecreated</span><span class="op">$</span><span class="va">OutputCollect</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="re-export-or-rebuild-a-model-and-check-summary" class="level3"><h3 class="anchored" data-anchor-id="re-export-or-rebuild-a-model-and-check-summary">Re-export or Rebuild a Model and Check Summary</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb115"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb116"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">myModel</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">InputCollect</span> <span class="op">|&gt;</span></span>
@@ -1652,13 +1789,13 @@ div.csl-indent {
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb116"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb117"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">myModel</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="re-create-one-pager" class="level3"><h3 class="anchored" data-anchor-id="re-create-one-pager">Re-create one-pager</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb117"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb118"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">myModelPlot</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">InputCollectX</span> <span class="op">|&gt;</span></span>
@@ -1668,13 +1805,13 @@ div.csl-indent {
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb118"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb119"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">myModelPlot</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">patches</span><span class="op">$</span><span class="va">plots</span><span class="op">[[</span><span class="fl">7</span><span class="op">]</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="refresh-any-imported-model" class="level3"><h3 class="anchored" data-anchor-id="refresh-any-imported-model">Refresh Any Imported Model</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb119"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb120"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">RobynRefresh</span> <span class="op">&lt;-</span></span>
 <span>  <span class="va">json_file</span> <span class="op">|&gt;</span></span>
@@ -1689,7 +1826,7 @@ div.csl-indent {
 </div>
 </section><section id="recreate-response-curves" class="level3"><h3 class="anchored" data-anchor-id="recreate-response-curves">Recreate Response Curves</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb120"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb121"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Not evaluated.</span></span>
 <span></span>
 <span><span class="va">InputCollect</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/Robyn/man/robyn_response.html">robyn_response</a></span><span class="op">(</span></span>
@@ -1699,9 +1836,8 @@ div.csl-indent {
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section><section id="license" class="level2"><h2 class="anchored" data-anchor-id="license">License</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure"><figcaption>License: CC0-1.0</figcaption><p><img src="https://img.shields.io/badge/license-CC0_1.0-lightgrey.svg" class="img-fluid figure-img"></p>
-</figure>
+<div style="text-align: left;">
+<p><a href="http://creativecommons.org/publicdomain/zero/1.0/"><img src="https://img.shields.io/badge/license-CC0_1.0-lightgrey.svg" class="img-fluid"></a></p>
 </div>
 <p>This content is licensed under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>, placing these materials in the public domain. You may freely copy, modify, distribute, and use this work, even for commercial purposes, without permission or attribution.</p>
 <p>Please note that Meta’s code is licensed under the <a href="https://opensource.org/licenses/MIT">MIT License</a>. For more information, please refer to the <a href="https://github.com/facebookexperimental/Robyn">Robyn GitHub repository</a>.</p>
@@ -1736,7 +1872,7 @@ Zhou, G., Lares, B., Skokan, I., &amp; Sentana, L. (2025). <em>Robyn: Semi-autom
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -1756,11 +1892,11 @@ Zhou, G., Lares, B., Skokan, I., &amp; Sentana, L. (2025). <em>Robyn: Semi-autom
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -1837,7 +1973,7 @@ Zhou, G., Lares, B., Skokan, I., &amp; Sentana, L. (2025). <em>Robyn: Semi-autom
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -1912,7 +2048,7 @@ Zhou, G., Lares, B., Skokan, I., &amp; Sentana, L. (2025). <em>Robyn: Semi-autom
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -1940,7 +2076,7 @@ Zhou, G., Lares, B., Skokan, I., &amp; Sentana, L. (2025). <em>Robyn: Semi-autom
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -1964,7 +2100,7 @@ Zhou, G., Lares, B., Skokan, I., &amp; Sentana, L. (2025). <em>Robyn: Semi-autom
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -2004,7 +2140,7 @@ Zhou, G., Lares, B., Skokan, I., &amp; Sentana, L. (2025). <em>Robyn: Semi-autom
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -2144,18 +2280,18 @@ Zhou, G., Lares, B., Skokan, I., &amp; Sentana, L. (2025). <em>Robyn: Semi-autom
             slideConfig.href = srcAttr;
           }
         }
-      }
+      } 
     });
-
+  
     lightboxQuarto.on('slide_after_load', (data) => {
       const { slideIndex, slideNode, slideConfig, player, trigger } = data;
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(slideNode);
       }
     });
-
+  
   };
-
+  
 })();
           </script>
 

@@ -24,7 +24,7 @@ For instructions on how to run the pipeline, see the repository [README](https:/
 
 The data used in this pipeline come from the following sources:
 
-- [Meta Experimental](https://github.com/facebookexperimental):
+- [Meta Experimental](https://github.com/facebookexperimental)
   - Simulated data for marketing mix modeling, including media spend, media exposure, and sales data.
 
 ### Code Style

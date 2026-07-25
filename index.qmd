@@ -1,0 +1,1385 @@
+```{r}
+#| label: Setup
+#| include: false
+
+library(here)
+
+here("R", ".setup.R") |> source()
+```
+
+<!-- badges: start -->
+[![Project Status: Inactive – The project has reached a stable, usable state but is no longer being actively developed; support/maintenance will be provided as time allows.](https://www.repostatus.org/badges/latest/inactive.svg)](https://www.repostatus.org/#inactive)
+[![License: CC0-1.0](https://img.shields.io/badge/license-CC0_1.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
+<!-- badges: end -->
+
+## Overview
+
+This report walks through the steps of a [demo pipeline](https://github.com/facebookexperimental/Robyn/blob/main/demo/demo.R) provided by [Meta](https://www.meta.com/)'s [`Robyn`](https://facebookexperimental.github.io/Robyn/) package for Marketing Mix Modeling ([MMM](https://en.wikipedia.org/wiki/Marketing_mix_modeling)) [@zhou2025].
+
+For instructions on how to run the pipeline, see the repository [README](https://github.com/danielvartan/robyn-demo/blob/main/README.md).
+
+## Methods
+
+### Source of Data
+
+The data used in this pipeline come from the following sources:
+
+- [Meta Experimental](https://github.com/facebookexperimental):
+  - Simulated data for marketing mix modeling, including media spend, media exposure, and sales data.
+
+### Code Style
+
+The code was slightly adapted to follow the Tidyverse [tidy tools manifesto](https://tidyverse.tidyverse.org/articles/manifesto.html) [@wickham2023c], [code style guide](https://style.tidyverse.org/) [@wickhama] and [design principles](https://design.tidyverse.org/) [@wickhamc].
+
+### Reproducibility
+
+The pipeline is fully reproducible and can be run again at any time. To ensure consistent results, the [`renv`](https://rstudio.github.io/renv/) package [@ushey2025] was used to manage and restore the R environment. See the [README](https://github.com/danielvartan/robyn-demo/blob/main/README.md) file in the code repository to learn how to run it.
+
+## Step 0: Setup Environment
+
+```{r}
+#| label: Step 0 - Setup Environment
+#| include: false
+
+library(cli)
+library(httr2)
+
+if (!is_online()) {
+  cli_abort(
+    paste0(
+      "No {.strong {col_red('internet connection')}} detected. ",
+      "Please check your connection and try again."
+    )
+  )
+}
+```
+
+Install, load, and check (latest) Robyn version, using one of these 2 sources:
+
+A) Install the latest stable version from CRAN:
+
+```r
+install.packages("Robyn")
+```
+
+B) Install the latest dev version from GitHub:
+
+```r
+# install.packages("remotes")
+remotes::install_github("facebookexperimental/Robyn/R")
+```
+
+```{r}
+#| output: false
+
+library(reticulate)
+
+py_require("nevergrad")
+```
+
+```{r}
+#| output: false
+
+library(cli)
+library(dplyr)
+library(fs)
+library(here)
+library(magrittr)
+library(parallel)
+library(purrr)
+library(Robyn)
+library(stringr)
+```
+
+Please, check if you have installed the latest version before running this demo.
+
+```{r}
+packageVersion("Robyn")
+```
+
+Force multi-core use when running RStudio.
+
+```{r}
+Sys.setenv(R_FUTURE_FORK_ENABLE = "true")
+```
+
+```{r}
+options(future.fork.enable = TRUE)
+```
+
+```{r}
+cores <- 1 # See the repository README.
+# cores <- 0.75 * parallel::detectCores() |> floor()
+```
+
+```{r}
+# 2000 recommended for the dummy dataset with no calibration.
+iterations <- 2000
+```
+
+```{r}
+# 5 recommended for the dummy dataset.
+trials <- 5
+```
+
+```{r}
+#| echo: false
+#| message: NA
+
+cli_inform(
+  c(
+    "*" = paste0("{.strong Cores} = ", cores),
+    "*" = paste0("{.strong Iterations} = ", iterations),
+    "*" = paste0("{.strong Trials} = ", trials)
+  )
+)
+```
+
+## Step 1: Load Data
+
+Check simulated dataset or load your own dataset.
+
+```{r}
+#| label: Step 1 - Load Data
+
+data("dt_simulated_weekly")
+```
+
+```{r}
+dt_simulated_weekly |> glimpse()
+```
+
+Check holidays from Prophet.
+
+```{r}
+data("dt_prophet_holidays")
+```
+
+```{r}
+dt_prophet_holidays |> glimpse()
+```
+
+Directory where you want to export results to (will create new folders).
+
+```{r}
+robyn_directory <- here("output")
+```
+
+```{r}
+if (!dir_exists(robyn_directory)) {
+  dir_create(robyn_directory, recurse = TRUE)
+} else {
+  robyn_directory |> dir_delete()
+
+  dir_create(robyn_directory, recurse = TRUE)
+}
+```
+
+## Step 2a: For First Time User: Model Specification In 4 Steps
+
+### 2a-1: First, Specify Input Variables
+
+For documentation of all arguments run [`?robyn_inputs`](https://rdrr.io/cran/Robyn/man/robyn_inputs.html).
+
+```{r}
+#| label: Step 2a - For First Time User - Model Specification In 4 Steps
+
+InputCollect <- robyn_inputs(
+  dt_input = dt_simulated_weekly,
+  dt_holidays = dt_prophet_holidays,
+  # Date format must be "2020-01-01".
+  date_var = "DATE",
+  # Currently one dependent variable allowed.
+  dep_var = "revenue",
+  # "revenue" or "conversion" allowed.
+  dep_var_type = "revenue",
+  # "trend", "season", "weekday" & "holiday" allowed.
+  prophet_vars = c("trend", "season", "holiday"),
+  # 123 countries included in dt_prophet_holidays
+  prophet_country = "DE",
+  # e.g., competitors, discount, unemployment etc.
+  context_vars = c("competitor_sales_B", "events"),
+  # Mandatory input.
+  paid_media_spends = c("tv_S", "ooh_S", "print_S", "facebook_S", "search_S"),
+  # If provided, `Robyn` will use this instead of paid_media_spends for
+  # modelling. Media exposure metrics include typically, but not limited to
+  # impressions, GRP etc. If not applicable, use spend instead.
+  paid_media_vars = c(
+    "tv_S",
+    "ooh_S",
+    "print_S",
+    "facebook_I",
+    "search_clicks_P"
+  ),
+  # Marketing activity without media spend.
+  organic_vars = c("newsletter"),
+  # Indicate categorical variables in `context_vars` or `organic_vars`,
+  factor_vars = c("events"),
+  window_start = "2016-01-01",
+  window_end = "2018-12-31",
+  # "geometric" or "weibull_pdf"
+  adstock = "geometric"
+)
+```
+
+```{r}
+InputCollect
+```
+
+### 2a-2: Second, Define and Add Hyperparameters
+
+Hyperparameter names are based on `paid_media_vars`. See right hyperparameter names:
+
+```{r}
+hyper_names(
+  adstock = InputCollect |> pluck("adstock"),
+  all_media = InputCollect |> pluck("all_media")
+)
+```
+
+#### Guide to Setup and Understand Hyperparameters
+
+Robyn's hyperparameters have five components:
+
+- Adstock parameters (theta or shape/scale).
+- Saturation parameters (alpha/gamma).
+- Regularization parameter (lambda). No need to specify manually.
+- Time series validation parameter (train_size).
+- Beta coefficient penalty factor (_penalty) (no need to specify manually).
+
+##### 1\. Create plots for adstock & saturation hyperparameters and their influence in curve transformation
+
+::: {.callout-tip}
+Click on the plot to enlarge it.
+:::
+
+```{r}
+plot_adstock()[[1]]
+```
+
+```{r}
+plot_adstock()[[2]]
+```
+
+```{r}
+plot_saturation()[[1]]
+```
+
+```{r}
+plot_saturation()[[2]]
+```
+
+##### 2\. Get correct hyperparameter names
+
+All variables in `paid_media_vars` and `organic_vars` require hyperparameter and will be transformed by adstock & saturation.
+
+Run the following to get correct media hyperparameter names. All names in hyperparameters must equal names from `hyper_names()` (case sensitive). Run [`?hyper_names`](https://rdrr.io/cran/Robyn/man/hyper_names.html) to check function arguments.
+
+```{r}
+hyper_names(
+  adstock = InputCollect$adstock,
+  all_media = InputCollect$all_media
+)
+```
+
+##### 3. Hyperparameter interpretation & recommendation
+
+- **Geometric adstock**: Theta is the only parameter and means fixed decay rate. Assuming TV spend on day 1 is 100€ and `theta = 0.7`, then day 2 has `100 * 0.7 = 70`€ worth of effect carried-over from day 1, day 3 has `70 * 0.7 = 49`€ from day 2 etc. Rule-of-thumb for common media genre: TV `c(0.3, 0.8)`, OOH/Print/Radio `c(0.1, 0.4)`, digital `c(0, 0.3)`. Also, to convert weekly to daily we can transform the parameter to the power of (1/7), so to convert 30% daily to weekly is `0.3^(1/7) = 0.84`.
+- **Weibull PDF adstock**: The Probability Density Function of the [Weibull](https://en.wikipedia.org/wiki/Weibull_distribution) also has two parameters, `shape` and `scale`, and also has flexible decay rate as Weibull CDF. The difference is that Weibull PDF offers lagged effect. When `shape > 2`, the curve peaks after `x = 0` and has `NULL` slope at `x = 0`, enabling lagged effect and sharper increase and decrease of adstock, while the scale parameter indicates the limit of the relative position of the peak at x axis; when `1 < shape < 2`, the curve peaks after `x = 0` and has infinite positive slope at `x = 0`, enabling lagged effect and slower increase and decrease of adstock, while scale has the same effect as above; when `shape = 1`, the curve peaks at x = 0 and reduces to exponential decay, while scale controls the inflexion point; when `0 < shape < 1`, the curve peaks at `x = 0` and has increasing decay, while scale controls the inflexion point. When all possible shapes are relevant, we recommend `c(0.0001, 10)` as bounds for shape; when only strong lagged effect is of interest, we recommend `c(2.0001, 10)` as bound for shape. In all cases, we recommend conservative bound of `c(0, 0.1)` for scale. Due to the great flexibility of Weibull PDF, meaning more freedom in hyperparameter spaces for [`Nevergrad`](https://facebookresearch.github.io/nevergrad/) to explore, it also requires larger iterations to converge. When shape or scale is 0, adstock will be 0.
+- **Weibull CDF adstock (to be deprecated)**: The Cumulative Distribution Function of Weibull has two parameters, `shape` and `scale`, and has flexible decay rate, compared to Geometric adstock with fixed decay rate. The shape parameter controls the shape of the decay curve. Recommended bound is `c(0, 2)`. The larger the shape, the more S-shape. The smaller, the more L-shape. Scale controls the inflexion point of the decay curve. We recommend very conservative bounce of `c(0, 0.1)`, because scale increases the adstock half-life greatly. When shape or scale is 0, adstock will be 0.
+- **Hill function for saturation**: Hill function is a two-parametric function in Robyn with `alpha` and `gamma`. Alpha controls the shape of the curve between exponential and s-shape. Recommended bound is `c(0.5, 3)`. The larger the `alpha`, the more S-shape. The smaller, the more C-shape. Gamma controls the inflexion point. Recommended bounce is `c(0.01, 1)`. The larger the `gamma`, the later the inflection point in the response curve.
+- **Regularization for ridge regression**: Lambda is the penalty term for regularized regression. Lambda doesn't need manual definition from the users, because it is set to the range of `c(0, 1)` by default in hyperparameters and will be scaled to the proper altitude with `lambda_max` and `lambda_min_ratio`.
+- **Time series validation**: When `ts_validation = TRUE` in `robyn_run()`, train_size defines the percentage of data used for training, validation and out-of-sample testing. For example, when `train_size = 0.7`, `val_size` and `test_size` will be 0.15 each. This hyperparameter is customizable with default range of `c(0.5, 0.8)` and must be between `c(0.1, 1)`.
+
+##### 4. Set individual hyperparameter bounds
+
+They either contain two values e.g. c`(0, 0.5)`, or only one value, in which case you'd "fix" that hyperparameter. Run `hyper_limits()` to check maximum upper and lower bounds by range.
+
+```{r}
+hyper_limits()
+```
+
+Example hyperparameters ranges for Geometric adstock.
+
+```{r}
+hyperparameters <- list(
+  facebook_I_alphas = c(0.5, 3),
+  facebook_I_gammas = c(0.3, 1),
+  facebook_I_thetas = c(0, 0.3),
+  print_S_alphas = c(0.5, 1),
+  print_S_gammas = c(0.3, 1),
+  print_S_thetas = c(0.1, 0.4),
+  tv_S_alphas = c(0.5, 1),
+  tv_S_gammas = c(0.3, 1),
+  tv_S_thetas = c(0.3, 0.8),
+  search_clicks_P_alphas = c(0.5, 3),
+  search_clicks_P_gammas = c(0.3, 1),
+  search_clicks_P_thetas = c(0, 0.3),
+  ooh_S_alphas = c(0.5, 1),
+  ooh_S_gammas = c(0.3, 1),
+  ooh_S_thetas = c(0.1, 0.4),
+  newsletter_alphas = c(0.5, 3),
+  newsletter_gammas = c(0.3, 1),
+  newsletter_thetas = c(0.1, 0.4),
+  train_size = c(0.5, 0.8)
+)
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+hyperparameters <- set_default_hyppar(
+  adstock = "weibull_pdf",
+  all_media = InputCollect |> pluck("all_media")
+)
+```
+
+Example hyperparameters ranges for Weibull CDF adstock.
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+facebook_S_alphas <- c(0.5, 3)
+facebook_S_gammas <- c(0.3, 1)
+facebook_S_shapes <- c(0, 2)
+facebook_S_scales <- c(0, 0.1)
+```
+
+Example hyperparameters ranges for Weibull PDF adstock.
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+facebook_S_alphas <- c(0.5, 3)
+facebook_S_gammas <- c(0.3, 1)
+facebook_S_shapes <- c(0, 10)
+facebook_S_scales <- c(0, 0.1)
+```
+
+### 2a-3 (Optional) Saturation Calibration: The Curve Calibrator (Beta Feature)
+
+Dummy input data for Meta spend. This is derived from Halo's reach & frequency data. Note that spend and response need to be cumulative metrics. Headers need to be kept the same as dummy dataset.
+
+```{r}
+data("df_curve_reach_freq")
+```
+
+```{r}
+df_curve_reach_freq |> glimpse()
+```
+
+Currently only supports `curve_type = "saturation_reach"`.
+
+```{r}
+#| output: false
+#| message: NA
+
+curve_out <- robyn_calibrate(
+  df_curve = df_curve_reach_freq,
+  curve_type = "saturation_reach",
+  force_shape = "s"
+)
+```
+
+```{r}
+curve_plot <- curve_out |> pluck("curve_collect", "plot")
+```
+
+::: {.callout-tip}
+Click on the plot to enlarge it.
+:::
+
+```{r}
+curve_plot[[1]]
+```
+
+```{r}
+curve_plot[[2]]
+```
+
+```{r}
+curve_plot[[3]][[1]]
+```
+
+```{r}
+curve_plot[[3]][[2]]
+```
+
+#### Reach & Frequency Calibration Reasoning
+
+When calibrating response saturation with reach and frequency, it's recommended to use `"reach 1+"` for gamma lower bound and higher frequency bucket, e.g. `"reach 10+"` in the dummy dataset, for gamma upper bound calibration. Assuming an extreme situation when every user sees one impression and purchases immediately, In such case, response curve equals to the reach 1+ curve. Gamma controls the inflexion point of a Hill curve and a lower gamma means earlier and faster saturation at a lower spend level. We believe that the cumulative reach 1+ curve represents the earliest inflexion, thus we believe it's a reasonable lower boundary for gamma for a selected channel. As frequency increases, the inflexion point also delays and approaches the hidden true response curve. In the dummy dataset, we've simulated reach 10+ to represent upper bound for gamma. Use domain expertise to further narrow down or widen the bounds. For alpha, we recommend to keep the value flexible as in default.
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+facebook_I_gammas <- c(
+  curve_out[["curve_collect"]][["reach 1+"]][["hill"]][["gamma_best"]],
+  curve_out[["curve_collect"]][["reach 10+"]][["hill"]][["gamma_best"]]
+)
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+hyperparameters$facebook_I_gammas <- facebook_I_gammas
+```
+
+### 2a-4: Third, Add Hyperparameters Into `robyn_inputs()`
+
+```{r}
+#| message: NA
+
+InputCollect <-
+  robyn_inputs(
+    InputCollect = InputCollect,
+    hyperparameters = hyperparameters
+  )
+```
+
+### 2a-5: (Optional) Effect Size Calibration
+
+#### Effect size calibration
+
+1. Calibration channels need to be `paid_media_vars` or `organic_vars` names.
+2. We strongly recommend to use Weibull PDF adstock for more degree of freedom when calibrating Robyn.
+3. We strongly recommend to use experimental and causal results that are considered ground truth to calibrate MMM. Usual experiment types are identity-based (e.g. Facebook conversion lift) or geo-based (e.g. Facebook GeoLift). Due to the nature of treatment and control groups in an experiment, the result is considered immediate effect. It's rather impossible to hold off historical carryover effect in an experiment. Therefore, only calibrates the immediate and the future carryover effect. When calibrating with causal experiments, use `calibration_scope = "immediate"`.
+4. It's controversial to use attribution/MTA contribution to calibrate MMM. Attribution is considered biased towards lower-funnel channels and strongly impacted by signal quality. When calibrating with MTA, use `calibration_scope = "immediate"`.
+5. Every MMM is different. It's highly contextual if two MMMs are comparable or not. In case of using other MMM result to calibrate Robyn, use `calibration_scope = "total"`.
+6. Currently, Robyn only accepts point-estimate as calibration input. For example, if 10k$ spend is tested against a hold-out for channel A, then input the incremental return as point-estimate as the example below.
+7. The point-estimate has to always match the spend in the variable. For example, if channel A usually has $100K weekly spend and the experimental holdout is 70%, input the point-estimate for the $30K, not the $70K.
+8. If an experiment contains more than one media variable, input `"channel_A + channel_B"` to indicate combination of channels, case sensitive.
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+calibration_input <- tibble(
+  # Channel name should be in `paid_media_vars` and/or `organic_vars`.
+  channel = c("facebook_S", "tv_S", "facebook_S+search_S", "newsletter"),
+  # `liftStartDate` must be within input data range.
+  liftStartDate = c("2018-05-01", "2018-01-01", "2018-07-01", "2017-12-01") |>
+    as.Date(),
+  # `liftEndDate` must be within input data range.
+  liftEndDate = c("2018-06-10", "2018-03-01", "2018-07-20", "2017-12-31") |>
+    as.Date(),
+  # Provided value must be tested on same campaign level in model and
+  # same metric as dep_var_type.
+  liftAbs = c(40000, 120000, 60000, 200),
+  # Spend within experiment: should match within a 10% error your spend on
+  # date range for each channel from `dt_input`.
+  spend = c(12000, 86000, 22000, 0),
+  # Confidence: if frequentist experiment, you may use `1 - pvalue`.
+  confidence = c(0.85, 0.8, 0.99, 0.95),
+  # KPI measured: must match your `dep_var`.
+  metric = c("revenue", "revenue", "revenue", "revenue"),
+  # Either `"immediate"` or `"total"`. For experimental inputs like
+  # Facebook Lift, `"immediate"` is recommended.
+  calibration_scope = c("immediate", "immediate", "immediate", "immediate")
+)
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+InputCollect <- robyn_inputs(
+  InputCollect = InputCollect,
+  calibration_input = calibration_input
+)
+```
+
+## Step 2b: For Known Model Specification, Setup In One Single Step
+
+Specify hyperparameters as in 2a-2 and optionally calibration as in 2a-4 and provide them directly in `robyn_inputs()`.
+
+```{r}
+#| label: Step 2b - For Known Model Specification, Setup In One Single Step
+#| eval: false
+
+# Not evaluated.
+
+InputCollect <- robyn_inputs(
+  dt_input = dt_simulated_weekly,
+  dt_holidays = dt_prophet_holidays,
+  date_var = "DATE",
+  dep_var = "revenue",
+  dep_var_type = "revenue",
+  prophet_vars = c("trend", "season", "holiday"),
+  prophet_country = "DE",
+  context_vars = c("competitor_sales_B", "events"),
+  paid_media_spends = c("tv_S", "ooh_S", "print_S", "facebook_S", "search_S"),
+  paid_media_vars = c(
+    "tv_S",
+    "ooh_S",
+    "print_S",
+    "facebook_I",
+    "search_clicks_P"
+  ),
+  organic_vars = c("newsletter"),
+  factor_vars = c("events"),
+  window_start = "2016-11-23",
+  window_end = "2018-08-22",
+  adstock = "geometric",
+  hyperparameters = hyperparameters, # as in 2a-2 above
+  calibration_input = calibration_input # as in 2a-4 above
+)
+```
+
+Check spend exposure fit and consider channel split if applicable
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+InputCollect |> pluck("ExposureCollect", "plot_spend_exposure")
+```
+
+Manually save and import `InputCollect` as JSON file.
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+InputCollect |> robyn_write(dir = robyn_directory)
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+InputCollect <- robyn_inputs(
+  dt_input = dt_simulated_weekly,
+  dt_holidays = dt_prophet_holidays,
+  json_file = robyn_directory |> here("RobynModel-inputs.json")
+)
+```
+
+## Step 3: Build Initial Model
+
+Run all trials and iterations. Use [`?robyn_run`](https://rdrr.io/cran/Robyn/man/robyn_run.html) to check parameter definition
+
+Normalized Root Mean Square Error ([NRMSE](https://en.wikipedia.org/wiki/Root_mean_square_deviation#Normalization)) is a measure of the difference between predicted and observed values. Lower NRMSE indicates better model fit.
+
+::: {.callout-note}
+This can be computationally intensive and may take a while to run, depending on the number of iterations and trials specified. Adjust these parameters based on your computational resources and time constraints.
+:::
+
+```{r}
+#| label: Step 3 - Build Initial Model
+#| output: false
+#| message: NA
+
+OutputModels <-
+  InputCollect |>
+  robyn_run(
+    # NULL defaults to `(max available - 1)`.
+    cores = cores,
+    # 2000 recommended for the dummy dataset with no calibration.
+    iterations = iterations,
+    # 5 recommended for the dummy dataset.
+    trials = trials,
+    # 3-way-split time series for NRMSE validation.
+    ts_validation = FALSE,
+    # Experimental feature to add more flexibility.
+    add_penalty_factor = FALSE
+  )
+```
+
+Check MOO (multi-objective optimization) convergence plots. Read more about convergence rules with [`?robyn_converge`](https://rdrr.io/cran/Robyn/man/robyn_converge.html).
+
+```{r}
+OutputModels |> pluck("convergence", "moo_distrb_plot")
+```
+
+```{r}
+OutputModels |> pluck("convergence", "moo_cloud_plot")
+```
+
+Check time-series validation plot (when `ts_validation == TRUE`). Read more and replicate results with [`?robyn_run`](https://rdrr.io/cran/Robyn/man/robyn_run.html).
+
+```{r}
+if (isTRUE(OutputModels$ts_validation)) {
+  OutputModels |> pluck("ts_validation_plot")
+}
+```
+
+Calculate Pareto fronts, cluster and export results and plots. See [`?robyn_outputs`](https://rdrr.io/cran/Robyn/man/robyn_outputs.html) to learn more.
+
+```{r}
+#| output: false
+#| message: NA
+
+OutputCollect <-
+  InputCollect |>
+  robyn_outputs(
+    OutputModels,
+    # Automatically pick how many pareto-fronts to fill `min_candidates` (100).
+    pareto_fronts = "auto",
+    # Top pareto models for clustering. Default to `100`.
+    # min_candidates = 100,
+    # Range: `c(0.01, 0.1)`. Default at `0.1`.
+    # calibration_constraint = 0.1,
+    # "pareto", "all", or NULL (for none).
+    csv_out = "pareto",
+    # Set to `TRUE` to cluster similar models by ROAS. See `?robyn_clusters`.
+    clusters = TRUE,
+    # This will create files locally.
+    export = TRUE,
+    # Path for plots exports and files creation.
+    plot_folder = robyn_directory,
+    # Set to `FALSE` to deactivate plotting and saving model one-pagers.
+    plot_pareto = TRUE
+  )
+```
+
+```{r}
+OutputCollect
+```
+
+ 4 csv files are exported into the folder for further usage. Check schema [here](https://github.com/facebookexperimental/Robyn/blob/main/demo/schema.R)
+
+- `pareto_hyperparameters.csv`, hyperparameters per Pareto output model.
+- `pareto_aggregated.csv`, aggregated decomposition per independent variable of all Pareto output.
+- `pareto_media_transform_matrix.csv`, all media transformation vectors.
+- `pareto_alldecomp_matrix.csv`, all decomposition vectors of independent variables.
+
+## Step 4: Select and Save the Any Model
+
+Pick one of the models from OutputCollect to proceed.
+
+```{r}
+#| label: Step 4 - Select and Save the Any Model
+
+solutions <- OutputCollect |> pluck("allSolutions")
+```
+
+```{r}
+solutions
+```
+
+```{r}
+select_model <- solutions |> sample(1)
+```
+
+```{r}
+ExportedModel <-
+  InputCollect |>
+  robyn_write(
+    OutputCollect = OutputCollect,
+    select_model = select_model,
+    export = TRUE
+  )
+```
+
+```{r}
+ExportedModel
+```
+
+To plot any model's one-pager:
+
+```{r}
+myOnePager <-
+  InputCollect |>
+  robyn_onepagers(
+    OutputCollect = OutputCollect,
+    select_model = select_model,
+    export = FALSE
+  )
+```
+
+To check each of the one-pager's plots:
+
+::: {.callout-tip}
+Click on the plot to enlarge it.
+:::
+
+```{r}
+myOnePager[[select_model]][[1]][[1]]
+```
+
+```{r}
+myOnePager[[select_model]][[1]][[2]]
+```
+
+```{r}
+myOnePager[[select_model]][[2]][[1]]
+```
+
+```{r}
+myOnePager[[select_model]][[2]][[2]]
+```
+
+```{r}
+myOnePager[[select_model]][[3]][[1]]
+```
+
+```{r}
+myOnePager[[select_model]][[3]][[2]]
+```
+
+```{r}
+myOnePager[[select_model]][[4]][[1]]
+```
+
+```{r}
+myOnePager[[select_model]][[4]][[2]]
+```
+
+## Step 5: Get Budget Allocation Based On the Selected Model Above
+
+Budget allocation result requires further validation. Please use this recommendation with caution. Don't interpret budget allocation result if selected model above doesn't meet business expectation.
+
+Check media summary for selected model.
+
+```{r}
+#| label: Step 5 - Get Budget Allocation Based On the Selected Model Above
+
+ExportedModel
+```
+
+Run [`?robyn_allocator`](https://rdrr.io/cran/Robyn/man/robyn_allocator.html) to check parameter definition.
+
+The order of constraints should follow:
+
+```{r}
+InputCollect |> pluck("paid_media_selected")
+```
+
+### Scenario `max_response`: What's the Maximum Return Given Certain Spend?
+
+```{r}
+allocator_plots <- function(AllocatorCollect) {
+  for (i in 1:3) {
+    AllocatorCollect$plots$plots[[i]] |> plot()
+  }
+}
+```
+
+#### Example 1: `max_response` Default Setting: Maximize Response for Latest Month
+
+```{r}
+AllocatorCollect1 <- robyn_allocator(
+  InputCollect = InputCollect,
+  OutputCollect = OutputCollect,
+  select_model = select_model,
+  # Default to "all"
+  # date_range = "all",
+  # When NULL, default is total spend in `date_range`.
+  # total_budget = NULL,
+  channel_constr_low = 0.7,
+  channel_constr_up = c(1.2, 1.5, 1.5, 1.5, 1.5),
+  # channel_constr_multiplier = 3,
+  scenario = "max_response"
+)
+```
+
+```{r}
+AllocatorCollect1
+```
+
+::: {.callout-tip}
+Click on the plot to enlarge it.
+:::
+
+```{r}
+AllocatorCollect1 |> allocator_plots()
+```
+
+#### Example 2: Maximize Response for Latest 10 Periods with Given Spend
+
+```{r}
+AllocatorCollect2 <- robyn_allocator(
+  InputCollect = InputCollect,
+  OutputCollect = OutputCollect,
+  select_model = select_model,
+  # Last 10 periods, same as `c("2018-10-22", "2018-12-31")`.
+  date_range = "last_10",
+  # Total budget for `date_range` period simulation.
+  total_budget = 1500000,
+  channel_constr_low = c(0.8, 0.7, 0.7, 0.7, 0.7),
+  channel_constr_up = 1.5,
+  # Customize bound extension for wider insights.
+  channel_constr_multiplier = 5,
+  scenario = "max_response"
+)
+```
+
+```{r}
+AllocatorCollect2
+```
+
+::: {.callout-tip}
+Click on the plot to enlarge it.
+:::
+
+```{r}
+AllocatorCollect2 |> allocator_plots()
+```
+
+### Scenario `target_efficiency`: How Much to Spend to Hit ROAS or CPA of x?
+
+#### Example 3: Use Default ROAS Target for Revenue or CPA Target for Conversion
+
+::: {.callout-note}
+Check `InputCollect$dep_var_type` for revenue or conversion type.
+
+Two default ROAS targets: 0.8x of initial ROAS as well as `ROAS = 1`.
+
+Two default CPA targets: 1.2x and 2.4x of the initial CPA.
+:::
+
+```{r}
+AllocatorCollect3 <- robyn_allocator(
+  InputCollect = InputCollect,
+  OutputCollect = OutputCollect,
+  select_model = select_model,
+  #channel_constr_low = 0.1,
+  #channel_constr_up = 10,
+  # Default: `"all"` available dates.
+  # date_range = NULL,
+  scenario = "target_efficiency",
+  # Customize target ROAS or CPA value.
+  # target_value = 5
+)
+```
+
+```{r}
+AllocatorCollect3
+```
+
+::: {.callout-tip}
+Click on the plot to enlarge it.
+:::
+
+```{r}
+AllocatorCollect3 |> allocator_plots()
+```
+
+#### Example 4: Customize `target_value` for ROAS or CPA (Using `json_file`)
+
+```{r}
+session_dir <-
+  robyn_directory |>
+  dir_ls(
+    type = "directory",
+    regexp = "Robyn_"
+  )
+```
+
+```{r}
+session_timestamp <-
+  session_dir |>
+  basename() |>
+  str_remove_all("^Robyn_|_init$")
+```
+
+```{r}
+json_file <-
+  session_dir |>
+  here(paste0("RobynModel-", select_model, ".json"))
+```
+
+```{r}
+allocator_dir <- session_dir |> here("AllocatorCollect4")
+```
+
+```{r}
+if (!dir_exists(allocator_dir)) {
+  dir_create(allocator_dir, recurse = TRUE)
+}
+```
+
+```{r}
+#| output: false
+#| message: NA
+
+AllocatorCollect4 <- robyn_allocator(
+  # Using json file from `robyn_write()` for allocation.
+  json_file = json_file,
+  dt_input = dt_simulated_weekly,
+  dt_holidays = dt_prophet_holidays,
+  # date_range = NULL,
+  scenario = "target_efficiency",
+  # Customize target ROAS or CPA value.
+  target_value = 2,
+  plot_folder = session_dir,
+  plot_folder_sub = allocator_dir |> basename()
+)
+```
+
+A CSV is exported into the folder for further usage. Check schema [here](https://github.com/facebookexperimental/Robyn/blob/main/demo/schema.R).
+
+## Step 6: Model Refresh Based on Selected Model and Saved Results
+
+Must run [`robyn_write()`](https://rdrr.io/cran/Robyn/man/robyn_write.html) (manually or automatically) to export any model first, before refreshing.
+
+The [`robyn_refresh()`](https://rdrr.io/cran/Robyn/man/robyn_refresh.html) function is suitable for updating within "reasonable periods".
+
+Two situations are considered better to rebuild model:
+
+1. Most data is new. If initial model has 100 weeks and 80 weeks new data is added in refresh, it might be better to rebuild the model. Rule of thumb: 50% of data or less can be new.
+2. New variables are added.
+
+Provide JSON file with your `InputCollect` and `ExportedModel` specifications. It can be any model, initial or a refresh model.
+
+```{r}
+#| label: Step 6 - Model Refresh Based on Selected Model and Saved Results
+#| eval: false
+
+# Not evaluated.
+
+RobynRefresh <- robyn_refresh(
+  json_file = json_file,
+  dt_input = dt_simulated_weekly,
+  dt_holidays = dt_prophet_holidays,
+  refresh_steps = 4,
+  refresh_iters = 2000,
+  refresh_trials = 5,
+  cores = cores
+)
+```
+
+Now refreshing a refreshed model, following the same approach.
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+refresh_dir <- session_dir |> here("RobynRefresh")
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+if (!dir_exists(refresh_dir)) {
+  dir_create(refresh_dir, recurse = TRUE)
+}
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+json_file_rf <-
+  session_dir |>
+  here(paste0("RobynModel-", select_model, ".json"))
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+RobynRefresh <- robyn_refresh(
+  json_file = json_file_rf,
+  dt_input = dt_simulated_weekly,
+  dt_holidays = dt_prophet_holidays,
+  refresh_steps = 4,
+  refresh_iters = 2000,
+  refresh_trials = 5
+)
+```
+
+Continue with refreshed new `InputCollect`, `OutputCollect`, `select_model` values.
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+InputCollectX <- RobynRefresh$listRefresh1$InputCollect
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+OutputCollectX <- RobynRefresh$listRefresh1$OutputCollect
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+select_modelX <- RobynRefresh$listRefresh1$OutputCollect$selectID
+```
+
+Besides plots, there are 4 CSV outputs saved in the folder for further usage:
+
+- `report_hyperparameters.csv`: hyperparameters of all selected model for reporting.
+- `report_aggregated.csv`: aggregated decomposition per independent variable.
+- `report_media_transform_matrix.csv`: all media transformation vectors.
+- `report_alldecomp_matrix.csv`: all decomposition vectors of independent.variables
+
+## Step 7: Get Marginal Returns
+
+Example of how to get marginal ROI of next 1000$ from the 80k spend level for search channel.
+
+Run [`?robyn_response`](https://rdrr.io/cran/Robyn/man/robyn_response.html) to check parameter definition.
+
+The `robyn_response()` function can now output response for both spends and exposures (imps, GRP, newsletter sendings etc.) as well as plotting individual saturation curves. New argument names `"metric_name"` and `"metric_value"` instead of `"paid_media_var"` and `"spend"` are now used to accommodate this change. Also the returned output is a list now and contains also the plot.
+
+Recreate original saturation curve.
+
+```{r}
+#| label: Step 7 - Get Marginal Returns
+
+Response <-
+  InputCollect |>
+  robyn_response(
+    OutputCollect = OutputCollect,
+    select_model = select_model,
+    metric_name = "facebook_I"
+  )
+```
+
+::: {.callout-tip}
+Click on the plot to enlarge it.
+:::
+
+```{r}
+Response |> pluck("plot")
+```
+
+Or you can call a JSON file directly (a bit slower).
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+Response <- robyn_response(
+  json_file = "your_json_path.json",
+  dt_input = dt_simulated_weekly,
+  dt_holidays = dt_prophet_holidays,
+  metric_name = "facebook_S"
+)
+```
+
+Get the "next 100 dollar" marginal response on `Spend1`.
+
+```{r}
+Spend1 <- 80000
+```
+
+```{r}
+Response1 <-
+  InputCollect |>
+  robyn_response(
+    OutputCollect = OutputCollect,
+    select_model = select_model,
+    metric_name = "facebook_I",
+    # Total budget for date_range.
+    metric_value = Spend1,
+    # Last two periods.
+    date_range = "last_10"
+  )
+```
+
+::: {.callout-tip}
+Click on the plot to enlarge it.
+:::
+
+```{r}
+Response1 |> pluck("plot")
+```
+
+```{r}
+Spend2 <- Spend1 + 2000
+```
+
+```{r}
+Response2 <-
+  InputCollect |>
+  robyn_response(
+    OutputCollect = OutputCollect,
+    select_model = select_model,
+    metric_name = "facebook_I",
+    metric_value = Spend2,
+    date_range = "last_10"
+  )
+```
+
+::: {.callout-tip}
+Click on the plot to enlarge it.
+:::
+
+```{r}
+Response2 |> pluck("plot")
+```
+
+ROAS for the 100$ from `Spend1` level.
+
+```{r}
+Response2$sim_mean_response |>
+  subtract(Response1$sim_mean_response) |>
+  divide_by(
+    Response2$sim_mean_spend |>
+      subtract(Response1$sim_mean_spend)
+  )
+```
+
+Example of getting organic media exposure response curves.
+
+```{r}
+sendings <- 30000
+```
+
+```{r}
+response_sending <-
+  InputCollect |>
+  robyn_response(
+    OutputCollect = OutputCollect,
+    select_model = select_model,
+    metric_name = "newsletter",
+    metric_value = sendings,
+    date_range = "last_10"
+  )
+```
+
+Simulated cost per thousand sendings.
+
+```{r}
+response_sending$sim_mean_spend |>
+  divide_by(response_sending$sim_mean_response) |>
+  multiply_by(1000)
+```
+
+## Optional: Recreate Old Models and Replicate Results
+
+From an exported JSON file (which is created automatically when exporting a model) we can re-create a previously trained model and outputs. Note: we need to provide the main dataset and the holidays dataset, which are NOT stored in the JSON file.
+
+These JSON files will be automatically created in most cases.
+
+### Write
+
+Manually create JSON file with inputs data only.
+
+```{r}
+#| label: Optional - Recreate Old Models and Replicate Results
+#| eval: false
+
+# Not evaluated.
+
+InputCollect |> robyn_write(dir = robyn_directory)
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+InputCollect |> robyn_write(OutputCollect, select_model)
+```
+
+### Read
+
+Recreate `InputCollect` and `OutputCollect` objects. Pick any exported model (initial or refreshed).
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+json_file <-
+  robyn_directory |>
+  here(
+    paste0("Robyn_", session_timestamp, "_init"),
+    paste0("RobynModel-", select_model, ".json")
+  )
+```
+
+Optional: Manually read and check data stored in file.
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+json_data <- json_file |> robyn_read()
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+json_data
+```
+
+### Recreate Objects
+
+Re-create `InputCollect`.
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+InputCollect <- robyn_inputs(
+  dt_input = dt_simulated_weekly,
+  dt_holidays = dt_prophet_holidays,
+  json_file = json_file
+)
+```
+
+Re-create `OutputCollect`.
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+OutputCollect <- robyn_run(
+  InputCollect = InputCollectX,
+  json_file = json_file
+)
+```
+
+Or re-create both by simply using [`robyn_recreate()`](https://rdrr.io/cran/Robyn/man/robyn_write.html).
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+RobynRecreated <- robyn_recreate(
+  json_file = json_file,
+  dt_input = dt_simulated_weekly,
+  dt_holidays = dt_prophet_holidays,
+  quiet = FALSE
+)
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+InputCollect <- RobynRecreated$InputCollect
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+OutputCollectX <- RobynRecreated$OutputCollect
+```
+
+### Re-export or Rebuild a Model and Check Summary
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+myModel <-
+  InputCollect |>
+  robyn_write(
+    OutputCollect = OutputCollect,
+    export = FALSE,
+    dir = robyn_directory
+  )
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+myModel
+```
+
+### Re-create one-pager
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+myModelPlot <-
+  InputCollectX |>
+  robyn_onepagers(
+    OutputCollect = OutputCollect,
+    export = FALSE
+  )
+```
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+myModelPlot[[1]]$patches$plots[[7]]
+```
+
+### Refresh Any Imported Model
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+RobynRefresh <-
+  json_file |>
+  robyn_refresh(
+    dt_input = InputCollect$dt_input,
+    dt_holidays = InputCollect$dt_holidays,
+    refresh_steps = 6,
+    refresh_mode = "manual",
+    refresh_iters = 1000,
+    refresh_trials = 1
+  )
+```
+
+### Recreate Response Curves
+
+```{r}
+#| eval: false
+
+# Not evaluated.
+
+InputCollect |>
+  robyn_response(
+    OutputCollect = OutputCollect,
+    metric_name = "newsletter",
+    metric_value = 50000
+  )
+```
+
+## License
+
+::: {style="text-align: left;"}
+[![](https://img.shields.io/badge/license-CC0_1.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
+:::
+
+This content is licensed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/), placing these materials in the public domain. You may freely copy, modify, distribute, and use this work, even for commercial purposes, without permission or attribution.
+
+Please note that Meta's code is licensed under the [MIT License](https://opensource.org/licenses/MIT). For more information, please refer to the [Robyn GitHub repository](https://github.com/facebookexperimental/Robyn).
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

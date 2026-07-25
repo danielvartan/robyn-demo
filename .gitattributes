@@ -1,0 +1,11 @@
+*.qmd linguist-detectable
+*.qmd linguist-language=R
+
+*.bib linguist-documentation
+docs/** linguist-documentation
+images/** linguist-documentation
+scss/** linguist-documentation
+
+.vscode/** linguist-generated
+
+csl/** linguist-vendored
